@@ -1,0 +1,61 @@
+name: young_videopolicy
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Python
+  - python=3.8
+  
+  # PyTorch + CUDA
+  - pytorch=2.4.1
+  - pytorch-cuda=12.1
+  - torchvision
+  - torchaudio
+  
+  # PyTorch3D (点云处理)
+  - pytorch3d
+  
+  # 深度学习框架
+  - lightning
+  - diffusers
+  
+  # 数据处理
+  - numpy
+  - scipy
+  - pandas
+  - h5py
+  - zarr
+  
+  # 计算机视觉
+  - opencv
+  - pillow
+  - imageio
+  - scikit-image
+  
+  # 3D处理
+  - trimesh
+  - open3d  # 点云可视化（可选）
+  
+  # 工具
+  - tqdm
+  - pyyaml
+  - matplotlib
+  - seaborn
+  
+ # pip安装的包
+  - pip
+  - pip:
+      # Segment Anything
+      - git+https://github.com/facebookresearch/segment-anything.git
+      
+      # Cutie (视频分割)
+      - git+https://github.com/hkchengrex/Cutie.git
+      
+      # 其他工具
+      - termcolor
+      - wandb  # 可选：训练日志
+      - hydra-core
+      - omegaconf

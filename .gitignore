@@ -1,0 +1,38 @@
+# Data directories (don't upload large data files)
+data/raw/*.hdf5
+data/labels/mask/*.npy
+data/labels/mask_processed/*.npy
+data/processed/
+data/models/*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+wandb/
+
+# Temporary files
+*.tmp
+*.bak
+*~
