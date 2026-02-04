@@ -1,0 +1,26 @@
+name: 3squirrels
+
+task_name: 3squirrels
+
+shape_meta: &shape_meta
+  obs:
+    point_cloud:
+      shape: [1024, 6]  # xyz + rgb
+      type: point_cloud
+    agent_pos:
+      shape: [13]  # state维度: 7维姿态 + 6维手指
+      type: low_dim
+  action:
+    shape: [13]  # action维度
+
+env_runner: null
+
+dataset:
+  _target_: diffusion_policy_3d.dataset.young_videopolicy_dataset.YoungVideoPolicyDataset
+  zarr_path: /home/msc/YanghongLiu/Project/Young_VideoPolicy/data/processed/zarr/training_data.zarr
+  horizon: ${horizon}
+  pad_before: ${eval:'${n_obs_steps}-1'}
+  pad_after: ${eval:'${n_action_steps}-1'}
+  seed: 42
+  val_ratio: 0.1
+  max_train_episodes: null
