@@ -1,7 +1,7 @@
 # Core dependencies
-torch==2.4.1
-torchvision==0.19.1
-pytorch3d==0.7.6
+# torch==2.4.1 (已手动安装)
+# torchvision==0.19.1 (已手动安装)
+# pytorch3d==0.7.6 (需要单独安装)
 
 # Data processing
 h5py==3.11.0
@@ -24,3 +24,16 @@ einops==0.8.1
 pyyaml==6.0.3
 tqdm==4.67.2
 matplotlib==3.7.5
+
+# DP3 Dependencies
+dill
+diffusers
+dm_control
+mujoco
+moviepy
+imageio
+av
+numba
+termcolor
+gpustat
+ipdb

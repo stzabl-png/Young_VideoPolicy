@@ -3,7 +3,7 @@
 
 echo "激活环境..."
 source /home/msc/anaconda3/etc/profile.d/conda.sh
-conda activate dp3
+conda activate young_videopolicy
 
 echo "复制配置文件..."
 cp /home/msc/YanghongLiu/Project/Young_VideoPolicy/lib/models/young_videopolicy_dataset.py \

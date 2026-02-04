@@ -11,7 +11,7 @@ echo "======================================================================="
 echo ""
 echo "步骤 0: 激活conda环境..."
 source /home/msc/anaconda3/etc/profile.d/conda.sh
-conda activate dp3
+conda activate young_videopolicy
 
 echo "✓ 环境已激活: dp3"
 echo "  Python: $(python --version)"
@@ -108,6 +108,7 @@ echo "  输出: data/processed/zarr/training_data.zarr"
 echo ""
 echo "======================================================================="
 echo "步骤 6: 开始DP3训练"
+cd ../..
 echo "======================================================================="
 echo "训练配置："
 echo "  任务: 3squirrels"
@@ -120,16 +121,14 @@ echo ""
 
 # 复制必要文件到DP3
 echo "复制配置文件..."
-cp /home/msc/YanghongLiu/Project/Young_VideoPolicy/lib/models/young_videopolicy_dataset.py \
-   /home/msc/YanghongLiu/Project/DP3/3D-Diffusion-Policy/diffusion_policy_3d/dataset/
+cp lib/models/young_videopolicy_dataset.py dp3/3D-Diffusion-Policy/diffusion_policy_3d/dataset/
 
-cp /home/msc/YanghongLiu/Project/Young_VideoPolicy/config/task_configs/3squirrels.yaml \
-   /home/msc/YanghongLiu/Project/DP3/3D-Diffusion-Policy/diffusion_policy_3d/config/task/
+cp config/task_configs/3squirrels.yaml dp3/3D-Diffusion-Policy/diffusion_policy_3d/config/task/
 
 echo "✓ 配置文件已复制"
 
 # 运行训练
-cd /home/msc/YanghongLiu/Project/DP3/3D-Diffusion-Policy
+cd dp3/3D-Diffusion-Policy
 python train.py \
     --config-name=dp3 \
     task=3squirrels \

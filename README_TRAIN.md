@@ -18,8 +18,8 @@ cd /home/msc/YanghongLiu/Project/Young_VideoPolicy
 
 ```bash
 source /home/msc/anaconda3/etc/profile.d/conda.sh
-conda activate dp3
-cd /home/msc/YanghongLiu/Project/DP3/3D-Diffusion-Policy
+conda activate young_videopolicy
+cd /home/msc/YanghongLiu/Project/Young_VideoPolicy/dp3/3D-Diffusion-Policy
 python train.py \
     --config-name=dp3 \
     task=3squirrels \

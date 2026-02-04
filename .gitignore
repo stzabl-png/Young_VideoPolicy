@@ -36,3 +36,4 @@ wandb/
 *.tmp
 *.bak
 *~
+data/
